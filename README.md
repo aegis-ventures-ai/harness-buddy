@@ -70,4 +70,14 @@ Releases are signed with Developer ID and the Hardened Runtime, notarized, and u
 3. `make release` (`scripts/release.sh`) builds from the tag, signs Sparkle's helpers, checks every executable's signature, notarizes and staples the DMG, and writes a signed `appcast.xml` whose release notes are the changelog section.
 4. `scripts/publish.sh` creates the GitHub release as a draft with the DMG, its `.sha256` and `appcast.xml`, checks the upload, then publishes it as the latest release. Releases here are immutable: a published release can't take new assets and its tag can't be reused, so never publish before the assets are attached.
 
-One-time setup per Mac: the Developer ID Application certificate; notarization credentials (`xcrun notarytool store-credentials harness-butler-notary …`); and the Sparkle EdDSA private key (keychain account `harness-butler`; its public half is `SUPublicEDKey` in `project.yml`). Back that key up with Sparkle's `generate_keys --account harness-butler -x <file>` and keep the file somewhere safe. Without it, installed copies can't be updated.
+One-time setup per Mac: the Developer ID Application certificate; notarization credentials saved as the keychain profile `harness-butler-notary`; and the Sparkle EdDSA private key (keychain account `harness-butler`; its public half is `SUPublicEDKey` in `project.yml`). Back that key up with Sparkle's `generate_keys --account harness-butler -x <file>` and keep the file somewhere safe. Without it, installed copies can't be updated.
+
+To save the notarization profile, use an App Store Connect API key (Users and Access → Integrations; the Issuer ID is shown above the keys) or an Apple ID with an app-specific password:
+
+```sh
+xcrun notarytool store-credentials harness-butler-notary --keychain ~/Library/Keychains/login.keychain-db \
+    --key ~/.appstoreconnect/private_keys/AuthKey_<KEY_ID>.p8 --key-id <KEY_ID> --issuer <ISSUER_ID>
+# or: --apple-id <Apple ID> --team-id <TEAM_ID> (it prompts for the app-specific password)
+```
+
+Pass `--keychain` explicitly: without it, `store-credentials` can report "Credentials validated" without saving anything. Check with `xcrun notarytool history --keychain-profile harness-butler-notary`.

@@ -7,8 +7,10 @@
 #
 # Needs, once per Mac:
 #   - the "Developer ID Application" certificate for TEAM_ID in the login keychain;
-#   - notarization credentials:
-#       xcrun notarytool store-credentials harness-butler-notary --apple-id <Apple ID> --team-id <TEAM_ID>
+#   - notarization credentials, from an App Store Connect API key (or --apple-id/--team-id with an
+#     app-specific password). Pass --keychain, or it may validate without saving (see README):
+#       xcrun notarytool store-credentials harness-butler-notary --keychain ~/Library/Keychains/login.keychain-db \
+#           --key <AuthKey_ID.p8> --key-id <KEY_ID> --issuer <ISSUER_ID>
 #   - the Sparkle EdDSA key (account "harness-butler") in the login keychain. It was made with
 #     Sparkle's generate_keys; move it to another Mac with `generate_keys --account harness-butler -x/-f`.
 #     Its public half is SUPublicEDKey in project.yml. Losing it means users can't update.
