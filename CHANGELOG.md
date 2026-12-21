@@ -4,14 +4,14 @@ All notable changes to Harness Butler are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-21
 
 ### Added
 - **Sound when usage is restored**: the notification that a limited window has reset can now play a sound. Choose it
   in Settings → Menubar → Usage alerts: your notification sound (the default), any macOS sound, or none. Picking one
   plays a preview. Sounds follow the app's sound setting in System Settings → Notifications.
-- **App icon**: a service bell with a prompt and a usage bar, shown in notifications, Finder, Login Items and the
-  DMG. The source is `docs/design/AppIcon.svg`; `scripts/render-app-icon.swift` renders every size from it.
+- **App icon**: a service bell with a prompt and a usage bar. Notifications, Finder, Login Items and the DMG no longer
+  show a blank placeholder.
 
 ### Changed
 - The reset notification now also comes when a window resets after you were warned at 80% or 95%, not only after it
@@ -120,6 +120,7 @@ The first release: milestones M0–M4 from [`docs/requirements.md`](docs/require
 - Codex credits (U-6) and session-file reads (U-11) are planned for a later release.
 - Builds are ad-hoc signed. Developer ID signing and notarisation are not set up yet.
 
+[1.2.0]: https://github.com/aegis-ventures-ai/harness-buddy/releases/tag/v1.2.0
 [1.1.1]: https://github.com/aegis-ventures-ai/harness-buddy/releases/tag/v1.1.1
 [1.1.0]: https://github.com/aegis-ventures-ai/harness-buddy/releases/tag/v1.1.0
 [1.0.0]: https://github.com/aegis-ventures-ai/harness-buddy/releases/tag/v1.0.0
