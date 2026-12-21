@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Harness Butler — service bell with a command prompt and usage meter</title>
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#78869e"/>
+      <stop offset=".48" stop-color="#394457"/>
+      <stop offset="1" stop-color="#141720"/>
+    </linearGradient>
+    <radialGradient id="enamel" cx=".35" cy="-.1" r="1.14">
+      <stop stop-color="#414e65"/>
+      <stop offset=".54" stop-color="#202735"/>
+      <stop offset="1" stop-color="#0f121b"/>
+    </radialGradient>
+    <linearGradient id="button" x2="0" y2="1">
+      <stop stop-color="#f0f8ff"/>
+      <stop offset=".48" stop-color="#b9d8ff"/>
+      <stop offset="1" stop-color="#7096d9"/>
+    </linearGradient>
+    <radialGradient id="dome" cx=".32" cy=".13" r=".88">
+      <stop stop-color="#eaf7ff"/>
+      <stop offset=".48" stop-color="#b2d3ff"/>
+      <stop offset=".78" stop-color="#8fb4f2"/>
+      <stop offset="1" stop-color="#5f88d3"/>
+    </radialGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#cbe5ff"/>
+      <stop offset=".25" stop-color="#a6caff"/>
+      <stop offset="1" stop-color="#759fe7"/>
+    </linearGradient>
+    <linearGradient id="charge" x2="0" y2="1">
+      <stop stop-color="#a7f6bd"/>
+      <stop offset=".6" stop-color="#7dd59a"/>
+      <stop offset="1" stop-color="#56b87e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 824 px tile, continuous corners. The renderer adds the exterior shadow. -->
+  <path fill="url(#rim)" d="M390 100H634C739 100 792 100 844 139C860 151 873 164 885 180C924 232 924 285 924 390V634C924 739 924 792 885 844C873 860 860 873 844 885C792 924 739 924 634 924H390C285 924 232 924 180 885C164 873 151 860 139 844C100 792 100 739 100 634V390C100 285 100 232 139 180C151 164 164 151 180 139C232 100 285 100 390 100Z"/>
+  <path fill="url(#enamel)" d="M390 106H634C737 106 790 106 840 144C855 155 869 169 880 184C918 234 918 287 918 390V634C918 737 918 790 880 840C869 855 855 869 840 880C790 918 737 918 634 918H390C287 918 234 918 184 880C169 869 155 855 144 840C106 790 106 737 106 634V390C106 287 106 234 144 184C155 169 169 155 184 144C234 106 287 106 390 106Z"/>
+
+  <!-- Plunger and bell -->
+  <path fill="#7c9cce" d="M478 255H546V332H478Z"/>
+  <rect x="415" y="192" width="194" height="80" rx="40" fill="url(#button)"/>
+  <path fill="url(#dome)" d="M236 638V581A276 276 0 0 1 788 581V638Z"/>
+  <path fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="6"
+        d="M239 625V581A273 273 0 0 1 785 581V625"/>
+  <rect x="192" y="632" width="640" height="78" rx="39" fill="#080b14" opacity=".55"/>
+  <rect x="192" y="620" width="640" height="78" rx="39" fill="url(#lip)"/>
+
+  <!-- Recessed shell prompt -->
+  <g fill="none" stroke-width="72" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#e4f1ff" opacity=".55" d="M391 415L481 485L391 555M572 555H668"/>
+    <path stroke="#141d30" d="M391 410L481 480L391 550M572 550H668"/>
+  </g>
+
+  <!-- Usage meter -->
+  <rect x="200" y="761" width="624" height="76" rx="38" fill="#4a586e"/>
+  <rect x="200" y="761" width="440" height="76" rx="38" fill="url(#charge)"/>
+</svg>

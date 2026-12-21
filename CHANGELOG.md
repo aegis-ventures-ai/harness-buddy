@@ -10,6 +10,8 @@ All notable changes to Harness Butler are listed here. The format follows
 - **Sound when usage is restored**: the notification that a limited window has reset can now play a sound. Choose it
   in Settings → Menubar → Usage alerts: your notification sound (the default), any macOS sound, or none. Picking one
   plays a preview. Sounds follow the app's sound setting in System Settings → Notifications.
+- **App icon**: a service bell with a prompt and a usage bar, shown in notifications, Finder, Login Items and the
+  DMG. The source is `docs/design/AppIcon.svg`; `scripts/render-app-icon.swift` renders every size from it.
 
 ### Changed
 - The reset notification now also comes when a window resets after you were warned at 80% or 95%, not only after it
