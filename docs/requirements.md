@@ -114,7 +114,7 @@ Priority: **P0** = v1 must-have, **P1** = v1 if cheap / fast-follow, **P2** = la
 ### 4.5 Notifications (P1)
 
 - Threshold alerts per subscription (default 80% and 95% used, per window).
-- "Window reset" notification for limited subscriptions.
+- "Window reset" notification when a window resets after it was limited or passed a notified threshold, with a sound the user picks (notification sound, a macOS sound, or none).
 - Update available (see H-6).
 
 ## 5. Data sources & feasibility
@@ -238,7 +238,7 @@ Each provider/harness is an adapter behind a protocol so adding a fourth (e.g. G
      - §4.5 notifications, opt-in (permission is asked only when turned on):
        - 80% and 95% thresholds per window, each sent once per window period;
        - a "limited" alert;
-       - a "reset" alert when a limited window is usable again;
+       - a "reset" alert when a limited window is usable again, or a window resets after a threshold alert;
        - per-subscription chips in the detail view; clicking an alert opens that subscription.
      - M-2: the worst-of mode (one ring for the most constrained pinned subscription) and the mini-bars mode (shortest and longest window per subscription). Both are chosen in Settings → Menubar with a live preview, and keep the M-3 status glyphs.
    - Not done:

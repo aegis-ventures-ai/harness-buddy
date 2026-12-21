@@ -31,9 +31,34 @@ import Testing
         #expect(kinds(&ledger, 85, resetsAt: reset1.addingTimeInterval(20), at: 900).isEmpty)   // jitter isn't a new period
         #expect(kinds(&ledger, 96, resetsAt: reset1, at: 1200) == [.threshold(95)])
         #expect(kinds(&ledger, 97, resetsAt: reset1, at: 1500).isEmpty)
-        // Next period: the thresholds arm again.
-        #expect(kinds(&ledger, 10, resetsAt: reset2, at: 5 * 3600 + 10).isEmpty)
+        // Next period: a reset alert (the 95% warning was sent), and the thresholds arm again.
+        #expect(kinds(&ledger, 10, resetsAt: reset2, at: 5 * 3600 + 10) == [.reset])
         #expect(kinds(&ledger, 82, resetsAt: reset2, at: 6 * 3600) == [.threshold(80)])
+    }
+
+    @Test func resetAfterAWarningNotifies() {
+        var ledger = UsageAlertLedger()
+        #expect(kinds(&ledger, 82, resetsAt: reset1, at: 0) == [.threshold(80)])
+        #expect(kinds(&ledger, 3, resetsAt: reset2, at: 5 * 3600 + 5) == [.reset])
+        #expect(kinds(&ledger, 4, resetsAt: reset2, at: 5 * 3600 + 600).isEmpty)
+    }
+
+    @Test func resetWithoutAWarningIsQuiet() {
+        var ledger = UsageAlertLedger()
+        #expect(kinds(&ledger, 60, resetsAt: reset1, at: 0).isEmpty)
+        #expect(kinds(&ledger, 2, resetsAt: reset2, at: 5 * 3600 + 5).isEmpty)
+        // A warning only for a threshold the user turned off doesn't count.
+        var quiet = UsageAlertLedger()
+        let only95 = UsageAlertPreferences(thresholds: [95], notifyOnReset: true)
+        #expect(kinds(&quiet, 90, resetsAt: reset1, at: 0, preferences: only95).isEmpty)
+        #expect(kinds(&quiet, 2, resetsAt: reset2, at: 5 * 3600 + 5, preferences: only95).isEmpty)
+    }
+
+    @Test func resetAfterAWarningHonoursTheChip() {
+        var ledger = UsageAlertLedger()
+        let noReset = UsageAlertPreferences(thresholds: [80, 95], notifyOnReset: false)
+        #expect(kinds(&ledger, 90, resetsAt: reset1, at: 0, preferences: noReset) == [.threshold(80)])
+        #expect(kinds(&ledger, 1, resetsAt: reset2, at: 5 * 3600 + 5, preferences: noReset).isEmpty)
     }
 
     @Test func aJumpAnnouncesOnlyTheHighest() {
@@ -114,5 +139,6 @@ import Testing
         var reset = alert
         reset.kind = .reset
         #expect(reset.text(now: t0).title == "Work: 5-hour session has reset")
+        #expect(reset.text(now: t0).body == "17% left.")
     }
 }

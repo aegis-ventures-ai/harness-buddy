@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import HarnessButlerKit
 
 /// App preferences in UserDefaults (no secrets).
@@ -17,6 +17,8 @@ enum AppSettings {
     static let usageAlertPreferencesKey = "usageAlertPreferences"
     /// M-2: menubar display mode.
     static let menuBarModeKey = "menuBarMode"
+    /// §4.5: the sound played with a "usage restored" (reset) alert. See `ResetSound`.
+    static let resetSoundKey = "resetSound"
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -24,6 +26,7 @@ enum AppSettings {
             notifyUpdatesKey: false,
             notifyUsageKey: false,
             notificationsDeniedKey: false,
+            resetSoundKey: ResetSound.systemDefault.rawValue,
         ])
     }
 
@@ -41,6 +44,10 @@ enum AppSettings {
     static var notifyUsage: Bool {
         get { UserDefaults.standard.bool(forKey: notifyUsageKey) }
         set { UserDefaults.standard.set(newValue, forKey: notifyUsageKey) }
+    }
+
+    static var resetSound: ResetSound {
+        UserDefaults.standard.string(forKey: resetSoundKey).flatMap(ResetSound.init(rawValue:)) ?? .systemDefault
     }
 
     static var usageAlertPreferences: [UUID: UsageAlertPreferences] {
@@ -95,5 +102,33 @@ enum MenuBarMode: String, CaseIterable, Identifiable {
         case .worstOf: "One ring for the most constrained pinned subscription. Smallest footprint; hover for all of them."
         case .miniBars: "Two bars per pinned subscription: the shortest window (e.g. the 5-hour session) on top, the longest (e.g. weekly) below."
         }
+    }
+}
+
+/// §4.5: the sound for a reset alert. `off`, the user's notification sound, or one of the macOS
+/// sounds in /System/Library/Sounds (stored by name, e.g. "Glass").
+struct ResetSound: RawRepresentable, Hashable, Identifiable {
+    var rawValue: String
+    var id: String { rawValue }
+
+    static let off = ResetSound(rawValue: "none")
+    static let systemDefault = ResetSound(rawValue: "default")
+
+    /// The bundled macOS sounds, by name.
+    static let named: [ResetSound] = ["Basso", "Blow", "Bottle", "Frog", "Funk", "Glass", "Hero", "Morse", "Ping",
+                                      "Pop", "Purr", "Sosumi", "Submarine", "Tink"].map(ResetSound.init(rawValue:))
+    static let all: [ResetSound] = [.off, .systemDefault] + named
+
+    var title: String {
+        switch self {
+        case .off: "None"
+        case .systemDefault: "Notification sound"
+        default: rawValue
+        }
+    }
+
+    /// A macOS sound to play alongside the banner; nil for `off` and `systemDefault`.
+    var nsSound: NSSound? {
+        self == .off || self == .systemDefault ? nil : NSSound(named: NSSound.Name(rawValue))
     }
 }

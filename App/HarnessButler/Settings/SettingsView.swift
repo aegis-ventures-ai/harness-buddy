@@ -487,6 +487,7 @@ private struct MenuBarSettings: View {
     @AppStorage(AppSettings.notifyUsageKey) private var notifyUsage = false
     @AppStorage(AppSettings.notificationsDeniedKey) private var notificationsDenied = false
     @AppStorage(AppSettings.menuBarModeKey) private var mode = MenuBarMode.percent
+    @AppStorage(AppSettings.resetSoundKey) private var resetSound = ResetSound.systemDefault
 
     var body: some View {
         Form {
@@ -515,8 +516,16 @@ private struct MenuBarSettings: View {
             Section("Usage alerts") {
                 Toggle(isOn: $notifyUsage) {
                     Text("Notify me about usage")
-                    Text("When a window passes 80% and 95% used, and when a limited window resets. Each once per window period. Choose per subscription in its detail view.")
+                    Text("When a window passes 80% and 95% used, and when it resets after that. Each once per window period. Choose per subscription in its detail view.")
                 }
+                Picker(selection: $resetSound) {
+                    ForEach(ResetSound.all) { Text($0.title).tag($0) }
+                } label: {
+                    Text("Sound when usage is restored")
+                    Text("Plays with the reset notification, when a window that ran out or passed a threshold resets.")
+                }
+                .disabled(!notifyUsage)
+                .onChange(of: resetSound) { _, new in new.nsSound?.play() }
             }
             Section("Harness updates") {
                 Toggle("Show a dot in the menubar when an update is available", isOn: $showUpdateBadge)

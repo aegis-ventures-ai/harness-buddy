@@ -4,6 +4,20 @@ All notable changes to Harness Butler are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Sound when usage is restored**: the notification that a limited window has reset can now play a sound. Choose it
+  in Settings → Menubar → Usage alerts: your notification sound (the default), any macOS sound, or none. Picking one
+  plays a preview. Sounds follow the app's sound setting in System Settings → Notifications.
+
+### Changed
+- The reset notification now also comes when a window resets after you were warned at 80% or 95%, not only after it
+  ran out. A window you never got a warning for still resets quietly. The body now says how much is left.
+
+### Fixed
+- Notification sounds now also play while Harness Butler's popover or Settings window is in front.
+
 ## [1.1.1] - 2026-11-19
 
 ### Fixed

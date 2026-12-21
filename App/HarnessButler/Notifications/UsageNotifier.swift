@@ -3,7 +3,8 @@ import HarnessButlerKit
 import UserNotifications
 
 /// §4.5: threshold alerts (default 80% and 95% used, per window) and "window reset" alerts for
-/// limited subscriptions. Opt-in; permission is requested only when the user turns it on.
+/// limited subscriptions, with the sound chosen in Settings. Opt-in; permission is requested only
+/// when the user turns it on.
 ///
 /// Every new snapshot goes through the ledger even while notifications are off, so turning them on
 /// doesn't replay old crossings. The ledger lives in `usage-alerts.json` (0600).
@@ -50,6 +51,11 @@ final class UsageNotifier {
             let settings = await UNUserNotificationCenter.current().notificationSettings()
             guard [.authorized, .provisional].contains(settings.authorizationStatus) else { return }
             for alert in alerts { post(alert) }
+            // A chosen macOS sound is played here, not by the banner, because notifications can only
+            // name sounds inside the app bundle. Skipped when sounds are off for the app in System Settings.
+            if alerts.contains(where: { $0.kind == .reset }), settings.soundSetting == .enabled {
+                AppSettings.resetSound.nsSound?.play()
+            }
         }
     }
 
@@ -60,7 +66,14 @@ final class UsageNotifier {
         content.body = text.body
         content.threadIdentifier = "usage-\(alert.subscriptionID.uuidString)"
         content.userInfo = ["subscription": alert.subscriptionID.uuidString]
-        if case .threshold(let threshold) = alert.kind, threshold >= 95 || alert.usedPercent >= 100 { content.sound = .default }
+        switch alert.kind {
+        case .threshold(let threshold) where threshold >= 95 || alert.usedPercent >= 100:
+            content.sound = .default
+        case .reset where AppSettings.resetSound == .systemDefault:
+            content.sound = .default
+        default:
+            break
+        }
         let suffix = switch alert.kind {
         case .threshold(let threshold): "t\(Int(threshold))"
         case .reset: "reset"

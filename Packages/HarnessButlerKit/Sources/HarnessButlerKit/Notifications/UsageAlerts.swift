@@ -4,7 +4,7 @@ import Foundation
 public struct UsageAlertPreferences: Codable, Hashable, Sendable {
     /// Percent-used thresholds, per window. Default 80% and 95%.
     public var thresholds: [Double]
-    /// Notify when a limited window resets.
+    /// Notify when a window resets after it was limited or passed a notified threshold.
     public var notifyOnReset: Bool
 
     public init(thresholds: [Double] = UsageAlertPreferences.defaultThresholds, notifyOnReset: Bool = true) {
@@ -21,7 +21,7 @@ public struct UsageAlert: Hashable, Sendable {
     public enum Kind: Hashable, Sendable {
         /// `threshold` was crossed (the highest newly crossed one); `usedPercent` may be higher.
         case threshold(Double)
-        /// The window was limited and has reset.
+        /// The window was limited, or passed a notified threshold, and has reset.
         case reset
     }
 
@@ -38,7 +38,7 @@ public struct UsageAlert: Hashable, Sendable {
         let resets = resetsAt.map { " It resets \($0.formatted(.relative(presentation: .named, unitsStyle: .wide)))." } ?? ""
         switch kind {
         case .reset:
-            return ("\(subscriptionName): \(windowLabel) has reset", "You can use it again.")
+            return ("\(subscriptionName): \(windowLabel) has reset", "\(max(0, 100 - usedPercent).rounded().displayInt)% left.")
         case .threshold where usedPercent >= 100:
             return ("\(subscriptionName) is limited", "The \(windowLabel) window is used up.\(resets)")
         case .threshold(let threshold):
@@ -85,7 +85,8 @@ public struct UsageAlertLedger: Codable, Hashable, Sendable {
             let limited = window.usedPercent >= 100
             var state = windows[key] ?? WindowState(period: window.resetsAt, lastUsed: window.usedPercent, announced: 0, wasLimited: false)
             if windows[key] != nil, Self.isNewPeriod(state, window) {
-                if state.wasLimited, !limited, preferences.notifyOnReset { alerts.append(alert(.reset)) }
+                // Usage is back after a limit or a threshold warning in the old period.
+                if state.wasLimited || state.announced > 0, !limited, preferences.notifyOnReset { alerts.append(alert(.reset)) }
                 state = WindowState(period: window.resetsAt, lastUsed: window.usedPercent, announced: 0, wasLimited: false)
             } else if state.wasLimited, !limited {
                 // Same period but no longer limited (e.g. the budget was raised, or the provider reset early).
