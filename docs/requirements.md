@@ -78,7 +78,7 @@ Priority: **P0** = v1 must-have, **P1** = v1 if cheap / fast-follow, **P2** = la
 | M-1 | User selects which subscriptions are pinned to the menubar (0..n). **All** pinned subscriptions are shown, in a user-defined order (drag to reorder in Settings → Menubar); none are truncated or collapsed. Because macOS hides status items that don't fit (e.g. beside the notch), Settings shows the item's estimated width and warns when it gets wide. | P0 |
 | M-2 | Display modes: **percent** (glyph + % left per pinned sub) — **default**; **worst-of** (single gauge for the most constrained pinned sub) and **mini bars** as options. | P0 (percent) / P1 (worst-of, mini bars) |
 | M-6 | Hovering the menubar item shows a tooltip listing pinned subscriptions by name with % left and reset time. | P1 |
-| M-3 | Colour encodes status (normal / at risk / limited); never colour-only — at-risk also gets a dot/glyph. | P0 |
+| M-3 | Colour encodes status (normal / at risk / limited); limited also gets a glyph and stale data a clock. At risk is amber only in the menubar, with no glyph; the tooltip and VoiceOver label say "at risk". | P0 |
 | M-4 | Update-available badge dot on the menubar icon (toggleable). | P0 |
 | M-5 | Left-click opens popover; right-click opens a small menu (Refresh, Settings…, Quit). | P0 |
 

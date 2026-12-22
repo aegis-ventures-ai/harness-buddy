@@ -2,7 +2,7 @@ import AppKit
 import HarnessButlerKit
 import SwiftUI
 
-/// The menubar item: percent mode (M-2), status colours with a glyph (M-3),
+/// The menubar item: percent mode (M-2), status colours (M-3),
 /// left-click popover and right-click menu (M-5), tooltip (M-6), update badge (M-4).
 final class StatusItemController: NSObject, NSPopoverDelegate {
     private let store: UsageStore
@@ -196,12 +196,12 @@ enum MenuBarTitle {
         }
     }
 
-    /// Never colour-only (M-3): at risk and limited also get a symbol, stale data a clock.
+    /// M-3: limited gets a symbol and stale data a clock. At risk is colour only here: the amber is
+    /// warning enough, and the tooltip and VoiceOver label say it in words.
     private static func marker(_ status: UsageStatus, stale: Bool, color: NSColor, font: NSFont) -> NSAttributedString? {
         let name: String? = switch status {
-        case .atRisk: "exclamationmark.triangle.fill"
         case .limited: "xmark.octagon.fill"
-        case .onTrack: stale ? "clock.badge.exclamationmark" : nil
+        case .atRisk, .onTrack: stale ? "clock.badge.exclamationmark" : nil
         }
         guard let name else { return nil }
         let result = NSMutableAttributedString(string: "\u{2009}", attributes: [.font: font])
@@ -419,7 +419,8 @@ enum MenuBarTitle {
                 }
                 return "\(subscription.name): \(usage.issue?.message ?? "loading")"
             }
-            return "\(subscription.name): \(Format.percent(window.remainingPercent)) left (\(window.label)), \(Format.resets(window.resetsAt, now: now))"
+            let atRisk = UsageRules.status(of: window, at: now) == .atRisk ? ", at risk" : ""
+            return "\(subscription.name): \(Format.percent(window.remainingPercent)) left (\(window.label)), \(Format.resets(window.resetsAt, now: now))\(atRisk)"
         }.joined(separator: "\n")
     }
 }
