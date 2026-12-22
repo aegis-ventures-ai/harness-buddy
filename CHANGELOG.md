@@ -4,6 +4,13 @@ All notable changes to Harness Butler are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-22
+
+### Changed
+- The menubar no longer shows a warning triangle when a subscription is on course to run out before it resets. The
+  yellow colour already says so. A subscription that has run out still gets its red symbol.
+- VoiceOver now says "at risk" for those subscriptions when it reads the menubar item.
+
 ## [1.2.0] - 2026-12-21
 
 ### Added
@@ -120,6 +127,7 @@ The first release: milestones M0–M4 from [`docs/requirements.md`](docs/require
 - Codex credits (U-6) and session-file reads (U-11) are planned for a later release.
 - Builds are ad-hoc signed. Developer ID signing and notarisation are not set up yet.
 
+[1.2.1]: https://github.com/aegis-ventures-ai/harness-buddy/releases/tag/v1.2.1
 [1.2.0]: https://github.com/aegis-ventures-ai/harness-buddy/releases/tag/v1.2.0
 [1.1.1]: https://github.com/aegis-ventures-ai/harness-buddy/releases/tag/v1.1.1
 [1.1.0]: https://github.com/aegis-ventures-ai/harness-buddy/releases/tag/v1.1.0
